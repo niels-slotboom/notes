@@ -1251,9 +1251,9 @@ Thus, the continuum dissipation term takes the form
 $
   diff_t phi.alt = F(t,phi.alt) + (-1)^(r+1)diff_x^(2 r) phi.alt.
 $
-To resolve issue (ii) and prevent the dissipation from degrading the accuract of a $(2r-2)$-th order spatial discretisation scheme, we multiply the operator by $sigma Delta x^(2r-1)$, where $sigma > 0$ is a dimensionless, tunable parameter. This yields the modified continuous PDE
+To resolve issue (ii) and prevent the dissipation from degrading the accuract of a $(2r-2)$-th order spatial discretisation scheme, we multiply the operator by $sigma Delta x^(2r-1)\/2^(2 r)$, where $sigma > 0$ is a dimensionless, tunable parameter. This yields the modified continuous PDE
 $
-  diff_t phi.alt = F(t,phi.alt) + (-1)^(r+1) sigma Delta x^(2r - 1) diff_x^(2 r) phi.alt.
+  diff_t phi.alt = F(t,phi.alt) + (-1)^(r+1) (sigma Delta x^(2r - 1))/(2^(2r)) diff_x^(2 r) phi.alt.
 $
 For resolved physical modes, where $k<<k_"Nyq"$, the damping term is of order $fO(Delta x^(2r-1))$, acting purely as a high-order truncation error that vanishes rapidly in the continuum limit $Delta x -> 0$. However, near the grid cutoff, where $k approx k_"Nyq" = pi\/Delta x$, the $k^(2 r)$ factor yields a dissipation rate scaling as $fO(1/Delta x)$, which rapidly suppresses unphysical grid-scale modes.
 
@@ -1263,11 +1263,11 @@ $
 $
 we discretise the evolution equations as
 $
-  diff_t phi.alt = F(t,phi.alt) + (-1)^(r+1) Delta x^(2r-1) (D_+ D_-)^r phi.alt.
+  diff_t phi.alt = F(t,phi.alt) + (-1)^(r+1) (sigma Delta x^(2r-1))/(2^(2r)) (D_+ D_-)^r phi.alt.
 $
 The term 
 $
-  fD_"KO" phi.alt = (-1)^(r+1) sigma Delta x^(2r-1) (D_+D_-)^r phi.alt
+  fD_"KO" phi.alt = (-1)^(r+1) (sigma Delta x^(2r-1))/(2^(2r)) (D_+D_-)^r phi.alt
 $
 is the _Kreiss-Oliger dissipation operator of order $2r-1$_. For reasonable choices of $sigma << 1$, the $fD_"KO"$ term does not alter the CFL condition limiting the timestep for the dissipation-free PDE.
 
@@ -1286,7 +1286,7 @@ $
 $
 Thus,
 $
-  fD_"KO" phi.alt(x) = - sigma Delta x^(2r-1)sum_(k=-r)^r (-1)^k binom(2r,r+k) phi.alt(x + k Delta x).
+  fD_"KO" phi.alt(x) = - (sigma Delta x^(2r-1))/(2^(2r))sum_(k=-r)^r (-1)^k binom(2r,r+k) phi.alt(x + k Delta x).
 $
 
 == Implicit ODE and PDE Solvers
@@ -1661,7 +1661,40 @@ Though this removes the spatial information of _where_ the errors are largest, t
 If one is working with a constrained system, such as electrodynamics ($nabla dot vE = 0$) or general relativity ($cal(H) = cal(M)_i = 0$) the constraints themselves are additional variables to derive insights from. Concretely, even if an analytical solution for the given initial conditions is not known, on physical grounds, one knows that the constraints still have to be satisfied. We are hence motivated to study the spatial distribution or norms of the constraints over time.
 
 The likely largest drawback of comparing against known analytical solutions is that one needs to know said analytical solutions in the first place. For certain linear equations, this is achievable, though it might lead us to question why we are solving the equation numerically while having an analytical equation on hand. If the PDE cannot be solved generally, one can test the numerical implementations on the analytical solutions one does know; e.g. Schwarzschild and Kerr for GR. Though this is a good starting point, it does leave a lot to be desired. Since we do not know any analytical two-body solutions (beyond dual extremal Reissner-Nordström BHs or similarly exotic solutions), we cannot really verify dynamical configurations, and by that lack the ability to e.g. quantify phase drift in BBH inspirals. We thus clearly need to develop more verification tools---ones that do not rely on having an analytical solution of the PDE at hand.
-=== #text(fill:red)[Grid and Temporal Convergence Tests]
+=== Grid and Temporal Convergence Tests
+Typically, analytical solutions to the equations we integrate numerically are unavailable. Luckily, there are still methods one can use to verify whether a given numerical implementation is sufficiently accurate; In this section, we outline how one can use tests at different resolutions to validate a given resolution's accuracy. 
+
+Say we make an initial guess for our resolutions, $Delta x > 0$ and $Delta t > 0$. Assuming that the pair $(Delta x, Delta t)$ satisfies the stability constraints of the PDE we aim to solve. For illustrative purposes, in the following, we will keep $Delta t$ fixed and only vary $Delta x$. Nonetheless, analogous reasoning applies to variations in $Delta t$.
+
+We can use our numerical implementation to obtain a baseline solution at that resolution, $u_(Delta x) (x,t)$, defined for $x = vm Delta x$, $t = n Delta t$, with $vm in Omega subset ZZ^d$ a $d$-dimensional grid index of the discretised spatial domain $Omega$ and $n in {0,...,N}$ a time index within the temporal range. 
+
+Generally, the error order of the discretisation and time integration schemes are known; suppose we have an $fO(Delta x^alpha) + fO(Delta t^beta)$ accuracy. Unforunately, the absolute error typically also contains a high-order derivative factor of the analytical solution---because of this, we know how the error scales as we change the resolution, but typically cannot give an a priori estimate of how large the absolute error will be. 
+
+Nonetheless, a posteriori, we can establish estimates by computing approximate solutions at different resolutions. A common strategy is to re-run the PDE integration to obtain a solution $u_(2Delta x)(x,t)$ at the coarser resolution $(2 Delta x, Delta t)$, and a second, $u_(Delta x\/2)(x,t)$, at the finer resolution $(Delta x\/2,Delta t)$. This allows us to introduce the two comparisons
+$
+  delta_"coarse" = |u_(Delta x)-u_(2 Delta x)|, quad delta_"fine" = |u_(Delta x)-u_(Delta x\/2)|,
+$
+which allow evaluations wherever both solutions are defined, respectively. According to the error orders of the discretisation and integration schemes, we have
+$
+  u_(Delta x) = u + C_x Delta x^alpha + C_t Delta t^beta + "higher order terms",
+$ 
+where $u$ is the unknown exact solution. We can assume $C_x$ and $C_t$ to remain unchanged, since "interacting" errors like a spatial discretisation sourcing a time integration error occur at order $fO(Delta x^alpha Delta t^beta)$---that is, in the higher order terms.
+
+Consequently, we have
+#bottom-number[$
+  delta_"coarse" &= lr(|(cancelr(u) + C_x Delta x^alpha + cancelb(C_t Delta t^beta)) - (cancelr(u) + C_x (2 Delta x)^alpha + cancelb(C_t Delta t^beta))|) + "higher order terms"\
+  &= C_x Delta x^alpha|1-2^alpha|
+$]
+and analogously,
+$
+  delta_"fine" &= |C_x| Delta x^alpha|1-2^(-alpha)| + "higher order terms"
+$
+Hence, we expect a ratio of
+$
+  delta_"coarse"/delta_"fine" approx lr(|(1-2^alpha)/(1-2^(-alpha))|) = 2^alpha
+$
+If the computed $delta_"coarse"$ and $delta_"fine"$ do not approximately satisfy this ratio, this is typically indicative of something having gone wrong ---for example, if eiter the spatial or temporal resolution is far too large, the higher order terms may contribute significantly and thus reduce the accuracy of this ratio. Alternatively, it might be too fine, causing the finite machine precision to introduce errors---or there is too large of a mismatch in the spatial truncation error order $alpha$ and the time integration error order $beta$.
+
 === #text(fill:red)[Time-Reversal Tests]
 === #text(fill:red)[Conservation Laws and Constraint Monitoring]
 === #text(fill:red)[Method of Manufactured Solutions]

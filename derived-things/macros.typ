@@ -37,6 +37,7 @@
 
 //cancel with a red stroke
 #let cancelr(T) = math.cancel(T,stroke:(paint:color.red,thickness:0.8pt));
+#let cancelb(T) = math.cancel(T,stroke:(paint:color.blue,thickness:0.8pt));
 #let comment(T) = text(color.red)[*Comment:* #T];
 
 #let inprod(T,S) = {$lr(chevron.l #T , #S chevron.r)$}
