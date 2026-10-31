@@ -1215,6 +1215,7 @@ Having now motivated what kinds of functions $sigma(x)$ are effective at reducin
 
 Besides reflections, there is a second consideration to be made regarding the allowed magnitude of $sigma_0$ when employing boundary damping in a discrete time integration scheme. The artifical exponential decay terms in the @eqModifiedABLPDE[modified PDE] introduce additional stiffness, and change the spectrum of the right-hand side operator. Hence, the maximum allowed $Delta t$ becomes limited by $sigma_0$ as well. However, this is generally far less strict than the time step considerations to be made for the bulk dynamics; the boundary layer's decay must only be stable, not match the continuum decay exactly---it is an unphysical effect anyways.
 === Kreiss-Oliger Dissipation
+==== Operator Derivation
 When evolving non-linear PDEs, the non-linear terms can introduce higher-frequency components through the mechanism we discussed in @remarkSpectralMethods. Although there, we were considering spectral methods---where the mechanism presents itself most clearly---it is irrespective of the field representation used; in particular, it is also present when working with discretised field values. In that specific case, the high-frequency modes produced by non-linear terms may exceed the spatial grid cutoff set by the Nyquist limit. Such modes alias back onto lower-frequency modes, introducing unphysical "energy" that can cause a simulation to become unstable and diverge. 
 
 Clearly, one should---as a first step---choose the resolution of the grid fine enough so that all physical modes one expects to be present can be resolved, i.e. do not fall below the grid's Nyquist wavelength of $2 Delta x$. However, numerical and discretisation error can introduce unwanted, unphysical high-frequency modes. Non-linearities then transform these contributions beyond the grid's spatial cutoff, which alias into lower frequencies and can cause the simulation to diverge. To resolve this, we need to dampen or _dissipate_ unphysical high-frequency modes, while leaving the physical modes unchanged, and without harming the integration accuracy of the solver. 
@@ -1288,7 +1289,20 @@ Thus,
 $
   fD_"KO" phi.alt(x) = - (sigma Delta x^(2r-1))/(2^(2r))sum_(k=-r)^r (-1)^k binom(2r,r+k) phi.alt(x + k Delta x).
 $
-
+==== #text(fill:red)[Discretised Spectrum]
+==== #text(fill:red)[Isotropic Operator]
+For $r>1$, the Kreiss-Oliger operator $fD_"KO"$ is anisotropic, even to leading order. Sometimes isotropy is desired, for which we introduce the _isotropic Kreiss-Oliger dissipation term of order $r$_, given in the continuum by
+$
+  fD_"KO"^"iso" phi.alt = -(-1)^r (sigma Delta x^(2r-1))/2^(2r) Delta^r phi.alt  
+$
+Discretising the spatial derivatives in $Delta$ using
+$
+  Delta = sum_(i=1)^d D_+^i D_-^i = sum_(i=1)^d (E_i^(1\/2)-E_i^(-1\/2))^2,
+$
+we can write down the corresponding discrete operator as
+$
+  fD_"KO"^"iso" = -(-1)^r (sigma Delta x^(2r-1))/(2^(2r)) (sum_(i=1)^d (E^(1\/2)_i - E^(-1\/2)_i)^2)^r.
+$
 == Implicit ODE and PDE Solvers
 In this section, we consider numerical integration schemes for differential equations of the form
 $
