@@ -6,8 +6,7 @@
 #import "@preview/cetz-plot:0.1.4": plot
 
 #show: project.with(
-  //title: "Dirac-Bergmann and Hamiltonian Field Theory",
-  title: "Stuff I've derived",
+  title: "Stuff That Seems Useful",
   authors: (
     (name: "Niels Slotboom", email: "slotboom.n@gmail.com"),
   ),
@@ -18,3 +17,5 @@
 #include("num-methods.typ")
 #pagebreak()
 #include("num-relativity.typ")
+#pagebreak()
+#include("scalar-gauss-bonnet.typ")

@@ -1290,19 +1290,7 @@ $
   fD_"KO" phi.alt(x) = - (sigma Delta x^(2r-1))/(2^(2r))sum_(k=-r)^r (-1)^k binom(2r,r+k) phi.alt(x + k Delta x).
 $
 ==== #text(fill:red)[Discretised Spectrum]
-==== #text(fill:red)[Isotropic Operator]
-For $r>1$, the Kreiss-Oliger operator $fD_"KO"$ is anisotropic, even to leading order. Sometimes isotropy is desired, for which we introduce the _isotropic Kreiss-Oliger dissipation term of order $r$_, given in the continuum by
-$
-  fD_"KO"^"iso" phi.alt = -(-1)^r (sigma Delta x^(2r-1))/2^(2r) Delta^r phi.alt  
-$
-Discretising the spatial derivatives in $Delta$ using
-$
-  Delta = sum_(i=1)^d D_+^i D_-^i = sum_(i=1)^d (E_i^(1\/2)-E_i^(-1\/2))^2,
-$
-we can write down the corresponding discrete operator as
-$
-  fD_"KO"^"iso" = -(-1)^r (sigma Delta x^(2r-1))/(2^(2r)) (sum_(i=1)^d (E^(1\/2)_i - E^(-1\/2)_i)^2)^r.
-$
+
 == Implicit ODE and PDE Solvers
 In this section, we consider numerical integration schemes for differential equations of the form
 $

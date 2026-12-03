@@ -613,6 +613,10 @@ In doing so, we will use many of the identities from the previous section, and e
   $
     X_(i j)^"TF" = X_(i j) - 1/3 gamma_(i j) gamma^(k ell) X_(k ell) = X_(i j) - 1/3 tilde(gamma)_(i j) tilde(gamma)^(k ell) X_(k ell).
   $
+$
+  X_(i j) Y_(i j) = sum_(i = 0)^2 sum_(j=0)^2 X_(i j)Y_(i j)
+$
+
   Noteworthily, it does not matter whether trace removal is carried out using $gamma_(i j)$ or $tilde(gamma)_(i j)$.
   ]
 ]
