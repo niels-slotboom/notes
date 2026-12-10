@@ -19,3 +19,5 @@
 #include("num-relativity.typ")
 #pagebreak()
 #include("scalar-gauss-bonnet.typ")
+#pagebreak()
+#include("initial-data.typ")
