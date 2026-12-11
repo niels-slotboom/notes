@@ -154,3 +154,79 @@ At this point, we should note that this is merely one of many problems that emer
 Let us take a step back and consider what the Bowen-York solutions provided us with. Concretely, they allowed us to split off a singular part as an analytical expression, leaving us to solve for the smooth corrections $(u,V^i)$ numerically. A priori, however, it is not a god-given requirement that we must have an analytical expression for the singular part; we could just as well solve for it  numerically, with appropriate boundary conditions at the punctures. Alternatively, if the deviation of $tilde(gamma)_(i j)$ from a flat background is "small" in some appropriate sense of the word, we might be able to use the analytical Bowen-York singular part and absorb their deviations from the correct singular part into the smooth corrections $(u,V^i)$. This would of course require a rigorous analysis of whether $(u,V^i)$ remain smooth, but is certainly an approach worth entertaining. 
 
 At this point, one might also start to wonder what even constitutes a sensible alternative to a flat conformal background. The answer to this depends on the goal one wants to achieve. For example, to obtain more accurate initial data for boosted or spinning black holes---with less junk radiation---one can use as a starting point boosted versions of a Schwarzschild or Kerr black hole and extract conformal geometries and associated conformal factors from them.
+
+== Conformal Thin Sandwich (CTS)
+In this section, we review the Conformal Thin Sandwich (CTS) formalism for constructing initial data. It will turn out to be useful in finding initial data that describes quasi-equilibrium spacetimes, such as BBH in quasicircular orbits, some time away from merger.
+=== Deriving the CTS Constraints
+We start by making the same initial substitutions as for CTT,
+$
+  gamma_(i j) &= psi^4 tilde(gamma)_(i j), &wide&& K_(i j) &= A_(i j) + 1/3 gamma_(i j)K,\
+  A_(i j) &= psi^(-2) tilde(A)_(i j), &<=>&quad& A^(i j) &= psi^(-10) tilde(A)^(i j), 
+$ 
+again adopting the convention that (non-)$tilde$-quantities have their indices lowered and raised by $tilde(gamma)_(i j)$ ($gamma_(i j)$). This brings us to the form
+$
+  Delta_tilde(gamma) psi - 1/8 tilde(R) psi - 1/12 K^2 psi^5 + 1/8 tilde(A)_(i j) tilde(A)^(i j) psi^(-7) &= -2 pi rho psi^5,\
+  tnabla_k tilde(A)^(k i) - 2/3 (tnabla^i K) psi^6 = 8 pi j^i psi^(10).
+$
+for the constraints.
+
+From here, we deviate from how CTT separated the remaining degrees of freedom in $tilde(A)_(i j)$. Instead of splitting into transverse and longitudinal contributions, we go back to the @eqADM[ADM evolution equations], specifically the one relating the extrinsic curvature to the time derivative of the metric, the equation
+$
+  diff_t gamma_(i j) &= cal(L)_beta gamma_(i j) - 2 alpha K_(i j).
+$
+We can rearrange this for $K_(i j)$ to obtain
+$
+  K_(i j) = 1/(2alpha)(cal(L)_beta gamma_(i j) - diff_t gamma_(i j)).  
+$
+Taking its trace-free part leaves us with
+$
+  A_(i j) = 1/(2alpha) (cal(L)_beta gamma_(i j) - diff_t gamma_(i j))^"TF",
+$
+which we should now re-express in terms of $psi$ and $tilde(gamma)_(i j)$. We note that
+$
+  cal(L)_beta gamma_(i j) &= cal(L)_beta (psi^4 tilde(gamma)_(i j)) = psi^4 cal(L)_beta tilde(gamma)_(i j) + 4 psi^3 (cal(L)_beta psi) tilde(gamma)_(i j) \
+  &= psi^4 (tnabla_i tilde(beta)_j + tnabla_j tilde(beta)_i) + 4/psi (fL_beta psi) gamma_(i j),
+$
+with the conformal shift $tilde(beta)^i = beta^i$ and $tilde(beta)_i = tilde(gamma)_(i j) tilde(beta)^j = psi^(-4) gamma_(i j) beta^j = psi^(-4) beta_i$. Analogously,
+$
+  diff_t gamma_(i j) = psi^4 diff_t tilde(gamma)_(i j) + 4/psi (diff_t psi) gamma_(i j).
+$
+Since for both of these expressions, the second term is proportional to the metric and hence pure trace, only the first respective terms contribute. Consequently,
+$
+  tilde(A)_(i j) &= psi^6/(2alpha) (tnabla_i tilde(beta)_j + tnabla_j tilde(beta)_i - diff_t tilde(gamma)_(i j))^"TF"\
+  &= psi^6/(2 alpha) (tnabla_i tilde(beta)_j + tnabla_j tilde(beta)_i - 2/3 tilde(gamma)_(i j) tnabla_k tilde(beta)^k - tilde(u)_(i j))\
+  &= psi^6/(2 alpha) (\(tilde(LL) tilde(beta)\)_(i j) - tilde(u)_(i j)),
+$
+where
+$
+  tilde(u)_(i j) &= (diff_t tilde(gamma)_(i j))^"TF" = diff_t tilde(gamma)_(i j) - 1/3 tilde(gamma)_(i j) tilde(gamma)^(k ell) diff_t tilde(gamma)_(k ell)\
+  &= diff_t tilde(gamma)_(i j) - 2/3 tilde(gamma)_(i j) diff_t log sqrt(tilde(gamma)).
+$
+We now further introduce the conformal lapse as $tilde(alpha) = psi^(-6) alpha$, to find
+$
+  tilde(A)_(i j) = 1/(2 tilde(alpha)) (\(tilde(LL) tilde(beta)\)_(i j) - tilde(u)_(i j)).
+$
+This reparametrisation turns the constraint equations into 
+$
+  Delta_tilde(gamma) psi -1/8 tilde(R) psi - 1/12 K^2 psi^5 + 1/8 tilde(A)_(i j)tilde(A)^(i j) psi^(-7) &= - 2 pi rho psi^5,\
+   Delta_tilde(LL) tilde(beta)^i - tnabla_k tilde(u)^(k i) -2 tilde(A)^(i k) tnabla_k tilde(alpha) - 4/3 tilde(alpha)(tnabla^i K) psi^6 &= 16 pi tilde(alpha) j^i psi^(10).
+$ 
+=== Imposing the CTS Choices
+To decide on a sensible split of the variables $(psi, tilde(gamma)_(i j), K, tilde(alpha),tilde(beta)^i, tilde(u)^(i j))$, we have to review what we want our initial data to look like, physically speaking. Let us say that we want to produce initial data for a binary black hole system, far enough from merger that the amount of gravitational radiation is minimal and we can assume that it is quasi-stationary (that is, has an approximate timelike Killing vector). Then, there exists a coordinate system in which the metric coefficients are approximately constant along the integral curves of the approximate symmetry. In this scenario, the shift---which quantifies the coordinate motion relative to normal observers---encodes the _motion_ of the black holes. Put differently, the coordinate system is initially comoving with the black holes, so that the black holes remain at the same coordinate values and that the _coordinates themselves_ carry them around the spacetime. 
+
+This tells us the following: We should impose $diff_t tilde(gamma)_(i j) = 0$ initially, which implies $tilde(u)^(i j) = 0$. As with CTT, it is convenient to further impose $tilde(gamma)_(i j)$, e.g. by making it flat. Out of the remaining six variables $(psi,K,tilde(alpha),tilde(beta)^i)$, we now have to pick two to impose values for, with the remaining four being solved for. We choose to specify $K$ and $tilde(alpha)$, since this gives us the ability to pick e.g. maximal slicing, and to select an initial (conformal) lapse. This leaves us to solve for $(psi,tilde(beta)^i)$, which should contain the punctures. 
+
+A convenient choice is $tilde(gamma)_(i j) = hat(gamma)_(i j)$ (flat), $tilde(u)^(i j) = 0$, $tilde(alpha) = 1$, for now leaving $K$ unspecified. This breaks down the equations to
+$
+  Delta_hat(gamma) psi - 1/12 K^2 psi^5 + 1/8 tilde(A)_(i j) tilde(A)^(i j) psi^(-7) &= -2pi rho psi^5,\
+  Delta_hat(LL) tilde(beta)^i -4/3 (hat(nabla)^i K) psi^6 &= 16 pi j^i psi^(10).
+$ 
+Further imposing maximal slicing, $K = 0$, simplifies this further to
+$
+  Delta_hat(gamma) psi + 1/8 tilde(A)_(i j) tilde(A)^(i j) psi^(-7) &= -2pi rho psi^5,\
+  Delta_hat(LL) tilde(beta)^i &= 16 pi j^i psi^(10).
+$
+which we can solve with an approach analogous to the Bowen-York puncture data from the CTT section.
+
+=== Extended Conformal Thin Sandwich (XCTS)
+
